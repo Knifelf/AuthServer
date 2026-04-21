@@ -1,0 +1,26 @@
+services:
+  authserver:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    image: authserver:latest
+    ports:
+      - "${HOST_PORT:-8080}:8080"
+    volumes:
+      - authserver-data:/data
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-secret-key}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASS: ${ADMIN_PASS:-admin123}
+      GIN_MODE: release
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "sh", "-c", "wget -qO- http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  authserver-data:

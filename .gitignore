@@ -1,0 +1,27 @@
+# Binaries
+authserver
+*.exe
+
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+
+# Environment secrets
+.env
+
+# Go build cache
+/vendor/
+
+# Test binaries and coverage
+*.test
+*.out
+coverage.html
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp

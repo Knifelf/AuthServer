@@ -1,0 +1,14 @@
+# Build artifacts
+authserver
+authserver.db
+authserver.db-shm
+authserver.db-wal
+
+# Environment secrets
+.env
+
+# Go test cache
+*.test
+
+# macOS
+.DS_Store
